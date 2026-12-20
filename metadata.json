@@ -1,0 +1,6 @@
+{
+  "name": "Steal An Egg Rewards",
+  "description": "Explore Steal An Egg items, pets, eggs, trails, treadmills, and boosts in a neon dark gaming rewards catalog.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
