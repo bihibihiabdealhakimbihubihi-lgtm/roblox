@@ -3,42 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Steal An Egg Rewards</title>
+
     <meta
       name="description"
       content="Explore Steal An Egg items, pets, eggs, trails, treadmills, and boosts in a neon dark gaming rewards catalog."
     />
-    <meta property="og:title" content="Steal An Egg Rewards" />
-    <meta
-      property="og:description"
-      content="Explore Steal An Egg items, pets, eggs, trails, treadmills, and boosts in a neon dark gaming rewards catalog."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link
-      rel="preload"
-      as="image"
-      type="image/webp"
-      href="/assets/items/hero-logo.webp"
-      fetchpriority="high"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-  </script>
-<link rel="stylesheet" href="/index.css">
-    <!-- CPA Content Locker -->
-  <script type="text/javascript">
-    var IqCuZ_Cxi_tqdpPc={"it":4646577,"key":"3ac8e"};
-</script>
-<script src="https://d18k3i06xdslhs.cloudfront.net/de30fde.js"></script>
-</html>
 
+    <link rel="stylesheet" href="/index.css" />
+
+    <!-- CPA Content Locker -->
+    <script type="text/javascript">
+      var IqCuZ_Cxi_tqdpPc = {
+        it: 4646577,
+        key: "3ac8e"
+      };
+    </script>
+
+    <script src="https://d18k3i06xdslhs.cloudfront.net/de30fde.js"></script>
+
+  </head>
+
+  <body class="antialiased">
+
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Connect Confirm Button to Locker -->
+    <script>
+      document.addEventListener("click", function(event) {
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+        if (
+          button.textContent.trim().toUpperCase().includes("CONFIRM") &&
+          button.textContent.trim().toUpperCase().includes("CONTINUE")
+        ) {
+          if (typeof window._Th === "function") {
+            window._Th();
+          } else {
+            console.error("Locker function _Th() is not loaded.");
+          }
+        }
+      }, true);
+    </script>
+
+  </body>
+</html>
