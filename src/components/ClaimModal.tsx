@@ -203,32 +203,26 @@ export function ClaimModal({ item, onClose, onSaveRequest }: ClaimModalProps) {
 
   const statusSteps = [
     {
-      title: 'USERNAME FORMAT CHECK',
-      activeSubtitle: `Checking format rules for "${submittedUsername}"...`,
-      doneSubtitle: `Format valid (demo check): ${submittedUsername}`,
+      title: `Format valid (demo): ${submittedUsername}`,
+      activeSubtitle: `Checking format: ${submittedUsername}...`,
       failedSubtitle: 'Username format check did not pass.',
       state: stepStates[0],
     },
     {
-      title: 'REQUEST RECEIVED',
-      activeSubtitle: `Saving local selection for ${item.name}...`,
-      doneSubtitle: `Saved locally: ${item.name}`,
+      title: `Saved locally: ${item.name}`,
+      activeSubtitle: `Saving locally: ${item.name}...`,
       failedSubtitle: 'Could not save request record on this device.',
       state: stepStates[1],
     },
     {
-      title: 'REQUEST PROCESSING',
-      activeSubtitle: 'Validating demo request summary fields...',
-      doneSubtitle: record
-        ? `Demo summary prepared (${record.id})`
-        : 'Demo summary prepared.',
+      title: record ? `Summary ready (${record.id})` : 'Summary ready',
+      activeSubtitle: 'Preparing local summary...',
       failedSubtitle: 'Summary validation failed.',
       state: stepStates[2],
     },
     {
-      title: 'READY TO CONTINUE',
-      activeSubtitle: 'Confirming all local demo checks passed...',
-      doneSubtitle: 'Local format & demo check complete.',
+      title: 'Ready to continue',
+      activeSubtitle: 'Confirming local demo checks...',
       failedSubtitle: 'Verification checks incomplete.',
       state: stepStates[3],
     },
@@ -427,50 +421,46 @@ export function ClaimModal({ item, onClose, onSaveRequest }: ClaimModalProps) {
 
       {/* Modal Shell */}
       <div
-        className={`relative z-10 my-auto w-full max-w-[440px] max-h-[92dvh] overflow-y-auto overflow-x-hidden overscroll-contain rounded-[22px] text-white ${
+        className={`relative z-10 my-auto w-full max-w-[410px] max-h-[94dvh] overflow-y-auto overflow-x-hidden overscroll-contain rounded-[20px] text-white ${
           step === 'status'
-            ? 'modal-shell-step2 border-2 border-[#00d9ff] bg-[#0b1523]'
-            : 'modal-shell-elevated border border-sky-400/40 bg-[#0a1220]'
+            ? 'modal-shell-step2 border border-amber-400/55 bg-[#121419]'
+            : 'modal-shell-elevated max-w-[440px] border border-sky-400/40 bg-[#0a1220]'
         }`}
       >
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 ${
             step === 'status'
-              ? 'bg-[radial-gradient(ellipse_at_top,rgba(124,58,237,0.16),transparent_58%)]'
+              ? 'bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.09),transparent_55%)]'
               : 'bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.12),transparent_58%)]'
           }`}
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/45 to-transparent"
-        />
 
-        {/* Shared Modal Header (sticky inside scroll shell for small viewports) */}
-        <div
-          className={`sticky top-0 z-20 flex items-center justify-between gap-3 border-b px-4 sm:px-5 py-3.5 sm:py-4 ${
-            step === 'status'
-              ? 'border-slate-700/60 bg-[#172335]'
-              : 'border-white/[0.08] bg-[#101a2a]'
-          }`}
-        >
-          <h2
-            id="claim-modal-title"
-            className={`font-display text-base sm:text-[1.12rem] tracking-tight text-white truncate ${
-              step === 'status' ? 'font-extrabold' : 'font-bold'
-            }`}
-          >
-            {CLAIM_FLOW_CONFIG.modalTitle}
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close claim dialog"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-transparent text-slate-400 hover:border-white/[0.1] hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-          >
-            <X className="h-5 w-5" strokeWidth={2.25} aria-hidden="true" />
-          </button>
-        </div>
+        {/* Shared Modal Header for Step 1 */}
+        {step === 'form' && (
+          <>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/45 to-transparent"
+            />
+            <div className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-white/[0.08] bg-[#101a2a] px-4 sm:px-5 py-3.5 sm:py-4">
+              <h2
+                id="claim-modal-title"
+                className="font-display text-base sm:text-[1.12rem] font-bold tracking-tight text-white truncate"
+              >
+                {CLAIM_FLOW_CONFIG.modalTitle}
+              </h2>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close claim dialog"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-transparent text-slate-400 hover:border-white/[0.1] hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              >
+                <X className="h-5 w-5" strokeWidth={2.25} aria-hidden="true" />
+              </button>
+            </div>
+          </>
+        )}
 
         {/* STEP 1 — ITEM CLAIM POPUP */}
         {step === 'form' && (
@@ -564,68 +554,53 @@ export function ClaimModal({ item, onClose, onSaveRequest }: ClaimModalProps) {
           </div>
         )}
 
-        {/* STEP 2 — REQUEST STATUS POPUP */}
+        {/* STEP 2 — COMPACT REQUEST STATUS POPUP */}
         {step === 'status' && (
-          <div className="animate-fade-slide relative z-10 px-4 py-4 sm:px-6 sm:py-5">
-            {/* Circular User Icon + Cyan Heading + Honest Demo Label + Persistent Item/Username */}
-            <div className="flex flex-col items-center">
-              <div className="relative flex h-[66px] w-[66px] sm:h-[80px] sm:w-[80px] items-center justify-center">
-                {!allStepsDone && !hasFailedStep && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -inset-1 rounded-full border-2 border-transparent border-t-[#00d9ff] border-r-[#1fd360]/80 animate-spin motion-reduce:animate-none"
-                    style={{ animationDuration: '1.6s' }}
+          <div className="animate-fade-slide relative z-10 px-4 py-5 sm:px-5 sm:py-5">
+            {/* Compact Close Button */}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close claim dialog"
+              className="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+              <X className="h-4.5 w-4.5" strokeWidth={2.25} aria-hidden="true" />
+            </button>
+
+            {/* Centered Selected Item Icon + Title + Username */}
+            <div className="flex flex-col items-center text-center">
+              <div className="flex h-[68px] w-[68px] sm:h-[74px] sm:w-[74px] items-center justify-center overflow-hidden rounded-2xl border border-amber-400/75 bg-[#090b0f] p-1.5 shadow-[0_0_24px_rgba(245,158,11,0.22)]">
+                {!imgError ? (
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    width={64}
+                    height={64}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgError(true)}
+                    className="h-full w-full object-contain mix-blend-lighten"
                   />
+                ) : (
+                  <Sparkles className="h-7 w-7 text-amber-400" aria-hidden="true" />
                 )}
-                <div
-                  className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border-[3px] bg-[radial-gradient(circle_at_50%_40%,#162638_0%,#060d16_85%)] transition-colors duration-300 ${
-                    hasFailedStep
-                      ? 'border-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.35)]'
-                      : allStepsDone
-                        ? 'border-[#1fd360] shadow-[0_0_24px_rgba(31,211,96,0.42)]'
-                        : 'border-[#00d9ff] shadow-[0_0_24px_rgba(0,217,255,0.45)]'
-                  }`}
-                >
-                  <RobloxUserIcon className="h-10 w-10 sm:h-[50px] sm:w-[50px]" />
-                </div>
               </div>
 
-              <h3 className="font-display mt-2.5 sm:mt-3 text-center text-base sm:text-[1.2rem] font-black tracking-[0.04em] text-[#14dcff] drop-shadow-[0_0_12px_rgba(0,217,255,0.48)]">
-                {CLAIM_FLOW_CONFIG.step2Heading}
-              </h3>
-
-              {/* Persistent Selected Item & Username Strip */}
-              <div className="mt-2.5 flex w-full items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#0d1726]/90 px-3 py-2">
-                <div className="item-pedestal h-8 w-8 shrink-0 overflow-hidden rounded-lg ring-1 ring-inset ring-sky-400/35 flex items-center justify-center p-0.5">
-                  {!imgError ? (
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      width={32}
-                      height={32}
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      onError={() => setImgError(true)}
-                      className="h-full w-full object-contain mix-blend-lighten"
-                    />
-                  ) : (
-                    <Sparkles className="h-4 w-4 text-sky-400" aria-hidden="true" />
-                  )}
-                </div>
-                <div className="min-w-0 flex-1 text-left">
-                  <p className="font-display truncate text-xs font-bold text-white leading-tight">
-                    {item.name}
-                  </p>
-                  <p className="truncate text-[11px] font-semibold text-sky-300 leading-tight">
-                    @{submittedUsername}
-                  </p>
-                </div>
-              </div>
+              <h2
+                id="claim-modal-title"
+                className="font-display mt-3 text-lg sm:text-xl font-black tracking-tight text-white leading-tight break-words px-4"
+              >
+                {item.name}
+              </h2>
+              <p className="mt-0.5 text-xs sm:text-[13px] text-slate-400">
+                Request for{' '}
+                <span className="font-bold text-white">{submittedUsername}</span>
+              </p>
             </div>
 
-            {/* Sequential Status Cards (revealed one by one with smooth height/opacity transition) */}
+            {/* Single Dark Panel with 4 Sequential Compact Rows */}
             <div
-              className="mt-3 sm:mt-3.5"
+              className="mt-3.5 rounded-2xl border border-white/[0.07] bg-[#0a0c10]/90 px-3.5 py-3"
               aria-live="polite"
               aria-busy={!allStepsDone && !hasFailedStep}
             >
@@ -634,9 +609,10 @@ export function ClaimModal({ item, onClose, onSaveRequest }: ClaimModalProps) {
                 const isDone = s.state === 'done';
                 const isActive = s.state === 'active';
                 const isFailed = s.state === 'failed';
+                const isFinalHighlight = idx === 3 && (isDone || isActive);
 
-                const subtitleText = isDone
-                  ? s.doneSubtitle
+                const rowLabel = isDone
+                  ? s.title
                   : isFailed
                     ? s.failedSubtitle
                     : s.activeSubtitle;
@@ -645,75 +621,76 @@ export function ClaimModal({ item, onClose, onSaveRequest }: ClaimModalProps) {
                   <div
                     key={s.title}
                     aria-hidden={!isVisible}
-                    className={`grid transition-[grid-template-rows,opacity] duration-350 ease-out motion-reduce:transition-none ${
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
                       isVisible
                         ? 'grid-rows-[1fr] opacity-100'
                         : 'grid-rows-[0fr] opacity-0 pointer-events-none'
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <div className={idx > 0 ? 'pt-2 sm:pt-2.5' : ''}>
+                      <div className={idx > 0 ? 'pt-2' : ''}>
                         <div
-                          className={`flex items-center gap-3 rounded-2xl border-2 px-3 py-2 sm:px-4 sm:py-2.5 transition-colors duration-300 ease-out ${
-                            isDone
-                              ? 'border-[#1fd360] bg-[#0a211c]'
-                              : isFailed
-                                ? 'border-rose-500/80 bg-rose-950/35'
+                          className={`flex items-center gap-2.5 rounded-xl px-2.5 py-1.5 transition-colors duration-250 ${
+                            isFailed
+                              ? 'bg-rose-950/45 border border-rose-500/40'
+                              : isFinalHighlight
+                                ? 'bg-[#2a1e09] border border-amber-500/20'
                                 : isActive
-                                  ? 'border-[#00d9ff]/85 bg-[#0d1d2f] shadow-[0_0_16px_rgba(0,217,255,0.14)]'
-                                  : 'border-slate-700/50 bg-[#0d1724]/55'
+                                  ? 'bg-white/[0.04]'
+                                  : ''
                           }`}
                         >
                           <div
-                            className={`flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${
-                              isDone
-                                ? 'bg-[#1fd360] text-[#052e16]'
-                                : isFailed
-                                  ? 'bg-rose-500/20 text-rose-400'
-                                  : isActive
-                                    ? 'bg-cyan-500/20 text-[#22d3ee]'
-                                    : 'bg-slate-800/90 text-slate-500'
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors duration-250 ${
+                              isFailed
+                                ? 'bg-rose-500/25 text-rose-400'
+                                : idx === 3 && isDone
+                                  ? 'bg-[#f59e0b] text-[#111317] text-xs font-black'
+                                  : isDone
+                                    ? 'bg-[#1fd360] text-[#052e16]'
+                                    : isActive
+                                      ? 'bg-amber-500/20 text-amber-400'
+                                      : 'bg-slate-800 text-slate-500'
                             }`}
                           >
-                            {isDone ? (
+                            {isFailed ? (
+                              <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                            ) : idx === 3 && isDone ? (
+                              <span aria-hidden="true">4</span>
+                            ) : isDone ? (
                               <Check
-                                className="animate-check-pop h-5 w-5"
+                                className="animate-check-pop h-3.5 w-3.5"
                                 strokeWidth={3}
                                 aria-hidden="true"
                               />
-                            ) : isFailed ? (
-                              <AlertCircle className="h-5 w-5" aria-hidden="true" />
                             ) : isActive ? (
                               <Loader2
-                                className="h-4.5 w-4.5 animate-spin motion-reduce:animate-none"
+                                className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none"
                                 aria-hidden="true"
                               />
                             ) : (
                               <span
-                                className="h-2 w-2 rounded-full bg-slate-500"
+                                className="h-1.5 w-1.5 rounded-full bg-slate-500"
                                 aria-hidden="true"
                               />
                             )}
                           </div>
 
-                          <div className="min-w-0 flex-1">
-                            <p className="font-display text-[13px] sm:text-[15px] font-black tracking-[0.01em] text-white leading-tight">
-                              {s.title}
-                            </p>
-                            <p
-                              className={`mt-0.5 text-[11px] sm:text-[13px] font-bold leading-snug break-words [overflow-wrap:anywhere] transition-colors duration-300 ${
-                                isDone
-                                  ? 'text-[#39e57b]'
-                                  : isFailed
-                                    ? 'text-rose-300'
+                          <p
+                            className={`min-w-0 flex-1 text-[13px] font-bold leading-snug break-words [overflow-wrap:anywhere] transition-colors duration-250 ${
+                              isFailed
+                                ? 'text-rose-300'
+                                : idx === 3 && isDone
+                                  ? 'text-white'
+                                  : isDone
+                                    ? 'text-[#2ee072]'
                                     : isActive
-                                      ? 'text-sky-200'
+                                      ? 'text-slate-100'
                                       : 'text-slate-400'
-                              }`}
-                            >
-                              {subtitleText}
-                            </p>
-                          </div>
+                            }`}
+                          >
+                            {rowLabel}
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -722,9 +699,9 @@ export function ClaimModal({ item, onClose, onSaveRequest }: ClaimModalProps) {
               })}
             </div>
 
-            {/* Gradual Continuous Cyan-to-Green Progress Bar */}
+            {/* Thin Orange-to-Green Gradient Progress Bar */}
             <div
-              className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-800/90"
+              className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]"
               role="progressbar"
               aria-valuenow={progressPercent}
               aria-valuemin={0}
@@ -733,31 +710,61 @@ export function ClaimModal({ item, onClose, onSaveRequest }: ClaimModalProps) {
             >
               <div
                 ref={progressBarRef}
-                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#00d9ff] via-[#12cc9a] to-[#1fd360] shadow-[0_0_10px_rgba(31,211,96,0.4)]"
+                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#f59e0b] via-[#84cc16] to-[#1fd360]"
                 style={{ transform: 'scaleX(0)' }}
               />
             </div>
 
-            {/* Green Glowing CONTINUE Button (or Retry if a check fails) */}
+            {/* Bottom Highlighted Action Box */}
             {hasFailedStep ? (
-              <button
-                type="button"
-                onClick={handleRetry}
-                className="font-display mt-3 sm:mt-3.5 min-h-[48px] w-full rounded-2xl border border-rose-400/50 bg-rose-600/85 px-5 py-3.5 text-base font-black tracking-[0.04em] text-white transition-colors hover:bg-rose-500 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
-              >
-                EDIT USERNAME & RETRY
-              </button>
+              <div className="mt-3.5 rounded-2xl border border-rose-500/45 bg-rose-950/30 p-3.5 text-center">
+                <p className="font-display text-xs font-black tracking-[0.04em] uppercase text-rose-400">
+                  CHECK INCOMPLETE
+                </p>
+                <p className="mt-1 text-xs text-slate-300">
+                  One of the local checks did not pass. Please review your username.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleRetry}
+                  className="font-display mt-3 min-h-[44px] w-full rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-black tracking-[0.03em] text-white transition-colors hover:bg-rose-500 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
+                >
+                  EDIT USERNAME & RETRY
+                </button>
+              </div>
             ) : (
-              <button
-                type="button"
-                disabled={!allStepsDone}
-                onClick={handleContinue}
-                className="font-display mt-3 sm:mt-3.5 min-h-[48px] w-full rounded-2xl bg-gradient-to-b from-[#25dd68] to-[#15b550] px-5 py-3.5 text-base sm:text-lg font-black tracking-[0.04em] text-white shadow-[0_0_22px_rgba(31,211,96,0.45),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-200 hover:brightness-105 active:translate-y-[1px] cursor-pointer disabled:opacity-45 disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-              >
-                {allStepsDone
-                  ? 'CONTINUE'
-                  : `CHECKING STEP ${Math.min(activeStageIdx + 1, 4)} OF 4...`}
-              </button>
+              <div className="mt-3.5 rounded-2xl border border-[#1fd360]/50 bg-[#0b1f16]/75 p-3.5 sm:p-4 text-center">
+                <p className="font-display text-xs sm:text-[13px] font-black tracking-[0.04em] uppercase text-[#2ee072]">
+                  {allStepsDone ? 'ALMOST DONE!' : 'CHECKING REQUEST...'}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300 px-1">
+                  {allStepsDone ? (
+                    <>
+                      <span className="font-semibold text-white">Local format check</span>{' '}
+                      passed for this demo. Click below to finish.
+                    </>
+                  ) : (
+                    <>
+                      Validating <span className="font-semibold text-white">username format</span>{' '}
+                      and saving your local request ({progressPercent}%).
+                    </>
+                  )}
+                </p>
+
+                <button
+                  type="button"
+                  disabled={!allStepsDone}
+                  onClick={handleContinue}
+                  className="font-display mt-3 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#25dd68] to-[#18b853] px-4 py-3 text-sm sm:text-[15px] font-black tracking-[0.03em] text-[#052611] shadow-[0_0_22px_rgba(31,211,96,0.35),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-200 hover:brightness-105 active:translate-y-[1px] cursor-pointer disabled:opacity-45 disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                >
+                  <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                  <span>
+                    {allStepsDone
+                      ? 'CONFIRM & CONTINUE'
+                      : `CHECKING STEP ${Math.min(activeStageIdx + 1, 4)} OF 4...`}
+                  </span>
+                </button>
+              </div>
             )}
           </div>
         )}
